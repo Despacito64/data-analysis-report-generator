@@ -104,19 +104,31 @@ def _normalize_number(text: str) -> float | None:
     return normalize_claim_number(text)
 
 
-def validate_narrative_grounding(narrative: str, tool_outputs: list[dict[str, Any]]) -> bool:
-    """Return whether every numeric token in narrative occurs in recorded tool outputs."""
-    grounded = {
+def _grounded_numbers(tool_outputs: list[dict[str, Any]]) -> set[float]:
+    return {
         number
         for output in tool_outputs
         for _, value in _numeric_values(output)
         if (number := _normalize_number(str(value))) is not None
     }
-    for token in _NUMBER_PATTERN.findall(narrative):
-        number = _normalize_number(token)
-        if number is not None and number not in grounded:
-            return False
-    return True
+
+
+def _is_grounded(token: str, grounded: set[float]) -> bool:
+    """Exact match, or a correct rounding of a recorded value to the token's decimal places."""
+    number = _normalize_number(token)
+    if number is None or number in grounded:
+        return True
+    mantissa = token.rstrip("%").lower()
+    if "." not in mantissa or "e" in mantissa:
+        return False  # whole numbers must match exactly
+    half_unit = 0.5 * 10 ** -len(mantissa.split(".")[1])
+    return any(abs(value - number) <= half_unit * (1 + 1e-6) for value in grounded)
+
+
+def validate_narrative_grounding(narrative: str, tool_outputs: list[dict[str, Any]]) -> bool:
+    """Return whether every numeric token in narrative is backed by a recorded tool output."""
+    grounded = _grounded_numbers(tool_outputs)
+    return all(_is_grounded(token, grounded) for token in _NUMBER_PATTERN.findall(narrative))
 
 
 def _format_number(value: float) -> str:
@@ -311,15 +323,9 @@ def build_agent_result(
     selected_narrative = narrative if narrative is not None else fallback
     grounded_outputs = [item.tool_output for item in evidence]
     if not validate_narrative_grounding(selected_narrative, grounded_outputs):
-        grounded = {
-            number
-            for output in grounded_outputs
-            for _, value in _numeric_values(output)
-            if (number := _normalize_number(str(value))) is not None
-        }
+        grounded = _grounded_numbers(grounded_outputs)
         for token in _NUMBER_PATTERN.findall(selected_narrative):
-            number = _normalize_number(token)
-            if number is not None and number not in grounded and token not in dropped_claims:
+            if not _is_grounded(token, grounded) and token not in dropped_claims:
                 dropped_claims.append(token)
         if trace_writer:
             trace_writer.log_event(

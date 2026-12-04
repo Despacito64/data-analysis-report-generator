@@ -1,6 +1,9 @@
 # HANDOFF.md: current task and continuation
 
-Updated: 2026-11-20 by Claude Code
+Updated: 2026-12-04 by Claude Code
+
+## Latest (2026-12-04)
+D-053: narrative grounding accepts correctly rounded numbers; `uv run pytest -q` 329 passed. Branch `shivam`; this commit is not pushed. Paper (`system.tex`, claim checking) still says narration numbers must occur in the tool outputs; owner to decide whether to mention rounding. Older notes below describe 2026-11-20.
 
 ## Current task
 **D-052**: post-freeze fixes were measured (R1, R2, model comparison) and the paper, deck, charts and documents were updated to those results. Remaining: owner review, and the optional cleanup of old results (Phase 4 in `docs/RERUN_AGENT_PROMPT.md`).

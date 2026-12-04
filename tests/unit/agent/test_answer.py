@@ -257,3 +257,13 @@ def test_supported_claim_stays_when_evidence_is_valid() -> None:
     assert result.key_numbers[0].value == 42
     assert "42" in result.answer_text
     assert record.valid is True
+
+
+def test_narrative_grounding_accepts_correct_rounding_only() -> None:
+    outputs = [{"value": 501239.8908, "other": 391721.905, "count": 4}]
+    assert validate_narrative_grounding("Central 501,239.89 and South 391,721.91.", outputs)
+    assert validate_narrative_grounding("South had 391,721.90 in sales.", outputs)
+    assert validate_narrative_grounding("Central had 501,239.9 in sales.", outputs)
+    assert not validate_narrative_grounding("Central had 501,239.88 in sales.", outputs)
+    assert not validate_narrative_grounding("Central had 501,240 in sales.", outputs)
+    assert not validate_narrative_grounding("There were 5 regions.", outputs)
