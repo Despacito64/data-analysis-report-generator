@@ -12,7 +12,7 @@
   <a href="https://langchain-ai.github.io/langgraph/"><img src="https://img.shields.io/badge/LangGraph-0.2+-FF6F61?style=for-the-badge&logo=diagram-next&logoColor=white" alt="LangGraph"></a>
   <a href="https://ollama.com/"><img src="https://img.shields.io/badge/Ollama-qwen3:4b--instruct-000000?style=for-the-badge&logo=ollama&logoColor=white" alt="Ollama"></a>
   <a href="https://docs.astral.sh/uv/"><img src="https://img.shields.io/badge/Managed%20with-uv-DE5FE9?style=for-the-badge" alt="uv package manager"></a>
-  <a href="#-testing--quality"><img src="https://img.shields.io/badge/tests-328%20passed-success?style=for-the-badge&logo=pytest&logoColor=white" alt="328 Tests Passing"></a>
+  <a href="#-testing--quality"><img src="https://img.shields.io/badge/tests-331%20passed-success?style=for-the-badge&logo=pytest&logoColor=white" alt="331 Tests Passing"></a>
 </p>
 
 ---
@@ -142,9 +142,9 @@ To ensure absolute separation of concerns, the repository enforces unidirectiona
 
 ## 🎬 Demo Video
 
-A short recorded walkthrough (about 85 seconds) of the app answering questions on the Sample Superstore data: [`docs/demo_video.mp4`](docs/demo_video.mp4).
+A recorded walkthrough (about one minute) of the app answering two questions on the Sample Superstore data with `qwen3:4b-instruct` and result-driven replanning switched off. Waiting time for the local model is sped up 8x. Click the image to open the video: [`docs/demo_video.mp4`](docs/demo_video.mp4).
 
-<video src="docs/demo_video.mp4" controls width="90%"></video>
+<a href="docs/demo_video.mp4"><img src="docs/assets/demo_poster.png" alt="Demo video: total sales by region and East-region profit by category" width="90%"></a>
 
 ---
 
@@ -375,7 +375,7 @@ data-analysis-report-generator/
 │   ├── PROGRESS.md                # Milestone tracking & historical session log
 │   └── M10_RESULTS.md             # Note on the superseded M10 reference run
 │
-└── tests/                         # Comprehensive test suite (328 tests)
+└── tests/                         # Comprehensive test suite (331 tests)
     ├── unit/                      # Fast unit tests covering all components
     ├── integration/               # Multi-component pipeline tests
     └── fixtures/                  # Synthetic test tables and fixtures
@@ -385,7 +385,7 @@ data-analysis-report-generator/
 
 ## 🧪 Testing & Quality
 
-Run the full automated test suite (all 328 tests pass in ~18s):
+Run the full automated test suite (all 331 tests pass in ~18s):
 
 ```bash
 uv run pytest
