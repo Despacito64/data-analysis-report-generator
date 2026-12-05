@@ -500,3 +500,17 @@ Decision: (1) Code changes in commit `1703cf7`, with no tool renamed and `CONTRA
 Reason: The earlier run exposed answer-shape mismatches between tool outputs and the oracle; the owner approved fixing them and re-measuring.
 Consequences: The results are measured on the questions the fixes were designed on, so they are not held-out. Choosing replanning off as the better configuration was done after seeing both runs. No further tuning was done after the runs. The oracle statement in D-005, EVALUATION.md and ARCHITECTURE.md was changed from DuckDB to pandas and numpy with the owner's approval. On the owner's instruction the earlier result directories (the 2026-11-19 final-code run, the clean ablation, the reduced-budget run, the two partial model spikes and the exploratory 8-question runs) were removed on 2026-11-20, and later the same day the M10 reference run, the M6 development runs, the M5 spike outputs and the superseded earlier deck and its builder were removed too. They remain in git history (local tags `pre-cleanup-20261120` and `pre-cleanup2-20261120`). The paper sources and the review deck are not tracked in the repository.
 
+
+## D-053: Narrative grounding accepts correctly rounded numbers
+Status: Accepted (owner asked for the fix)
+Date: 2026-12-04   Made by: Claude Code
+Decision: `validate_narrative_grounding` accepts a number with decimal places if a recorded value lies within half a unit of its last stated place. Whole numbers must still match exactly. No contract change.
+Reason: The narrator is given two-decimal values, and the exact-match check discarded correct narrations (seen on q03).
+Consequences: Benchmark scores do not read the narration and are unaffected. The check covers numbers only, not the wording around them.
+
+## D-054: Hide a filter step's row count when another tool produced results; new demo recording
+Status: Accepted (owner approved the plan)
+Date: 2026-12-05   Made by: Claude Code
+Decision: `build_report` drops claims taken from `filter` evidence when any other tool supplies findings or claims. A filter-only run still reports its row count. `docs/demo_video.mp4` was re-recorded with `qwen3:4b-instruct` and the replan limit set to zero for the recording only (`config.yaml` unchanged); the README links it through a poster image.
+Reason: The row count appeared as an extra row in the answer table and was given to the narrator, which described it as a number of data points.
+Consequences: If a question asks for both a row count and another result, the filter's count is hidden unless another step computes it. Benchmark scoring does not read the report.

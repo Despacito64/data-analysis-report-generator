@@ -459,7 +459,7 @@ def build(deck: Deck, repo: Path) -> None:
         1.6,
         11.73,
         1.3,
-        ["Evidence-Grounded Dynamic Planning", "for Tabular Analysis"],
+        ["Evidence-Grounded Dynamic Planning", "for Tabular Data Analysis"],
         34,
         NAVY,
         align=PP_ALIGN.CENTER,
@@ -562,11 +562,11 @@ def build(deck: Deck, repo: Path) -> None:
     s = deck.content(
         "Readiness (TRL)",
         "TRL 4 is our assessment for this review; no project file assigns a TRL.",
-        "TRL 4 = component validated in a laboratory setting. Evidence: 328 passing tests, frozen benchmark, recovery suite.",
+        "TRL 4 = component validated in a laboratory setting. Evidence: more than 300 passing automated tests, frozen benchmark, recovery suite.",
     )
     rows_card(deck, s, 0.5, BLUE, NAVY, "Why TRL 4", "verified", [
         ("flask", "Validated in the lab", "One dataset, 20 frozen questions, independent oracle"),
-        ("checklist", "Tested", "328 unit and integration tests pass"),
+        ("checklist", "Tested", "More than 300 automated code tests pass"),
         ("shield", "Failure handling", "12 recovery scenarios pass (mock, no benchmark data)"),
         ("layers", "Working application", "FastAPI service with React and Streamlit interfaces"),
     ], NAVY)  # fmt: skip
@@ -586,7 +586,7 @@ def build(deck: Deck, repo: Path) -> None:
     feature_card(deck, s, 0.5, 2.05, BLUE, NAVY, "layers", "A working application", "FastAPI, React 19, Streamlit",
                  "Upload a CSV or XLSX, ask a question, get an evidence-linked HTML report.", NAVY)  # fmt: skip
     feature_card(deck, s, 6.83, 2.05, CREAM, AMBER, "shield", "Engineering focus", "Tools, validators, contracts",
-                 "Eight registered tools, typed contracts, five validation layers and 328 tests.", AMBER)  # fmt: skip
+                 "Eight registered tools, typed contracts, five validation layers and 300+ tests.", AMBER)  # fmt: skip
     feature_card(deck, s, 0.5, 4.45, CREAM, AMBER, "gauge", "Measured, not only built", "Frozen benchmark",
                  "20 questions scored against separately computed expected answers, one run each.", AMBER)  # fmt: skip
     feature_card(deck, s, 6.83, 4.45, BLUE, NAVY, "flask", "Exploratory part", "Two small runs after the benchmark",
@@ -848,7 +848,7 @@ def build(deck: Deck, repo: Path) -> None:
 
     # 11 Architecture ----------------------------------------------------------
     s = deck.content(
-        "Model Architecture",
+        "System Architecture",
         "One local LLM plans; registered code computes; validators and evidence records sit between them.",
         "Layer rules are tested in tests/test_import_rules.py; the oracle must not import da_agent.tools, agent, validation or reports.",
     )
