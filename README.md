@@ -12,7 +12,7 @@
   <a href="https://langchain-ai.github.io/langgraph/"><img src="https://img.shields.io/badge/LangGraph-0.2+-FF6F61?style=for-the-badge&logo=diagram-next&logoColor=white" alt="LangGraph"></a>
   <a href="https://ollama.com/"><img src="https://img.shields.io/badge/Ollama-qwen3:4b--instruct-000000?style=for-the-badge&logo=ollama&logoColor=white" alt="Ollama"></a>
   <a href="https://docs.astral.sh/uv/"><img src="https://img.shields.io/badge/Managed%20with-uv-DE5FE9?style=for-the-badge" alt="uv package manager"></a>
-  <a href="#-testing--quality"><img src="https://img.shields.io/badge/tests-331%20passed-success?style=for-the-badge&logo=pytest&logoColor=white" alt="331 Tests Passing"></a>
+  <a href="#-testing--quality"><img src="https://img.shields.io/badge/tests-332%20passed-success?style=for-the-badge&logo=pytest&logoColor=white" alt="332 Tests Passing"></a>
 </p>
 
 ---
@@ -375,7 +375,7 @@ data-analysis-report-generator/
 │   ├── PROGRESS.md                # Milestone tracking & historical session log
 │   └── M10_RESULTS.md             # Note on the superseded M10 reference run
 │
-└── tests/                         # Comprehensive test suite (331 tests)
+└── tests/                         # Comprehensive test suite (332 tests)
     ├── unit/                      # Fast unit tests covering all components
     ├── integration/               # Multi-component pipeline tests
     └── fixtures/                  # Synthetic test tables and fixtures
@@ -385,7 +385,7 @@ data-analysis-report-generator/
 
 ## 🧪 Testing & Quality
 
-Run the full automated test suite (all 331 tests pass in ~18s):
+Run the full automated test suite (all 332 tests pass in ~18s):
 
 ```bash
 uv run pytest
