@@ -514,3 +514,10 @@ Date: 2026-12-05   Made by: Claude Code
 Decision: `build_report` drops claims taken from `filter` evidence when any other tool supplies findings or claims. A filter-only run still reports its row count. `docs/demo_video.mp4` was re-recorded with `qwen3:4b-instruct` and the replan limit set to zero for the recording only (`config.yaml` unchanged); the README links it through a poster image.
 Reason: The row count appeared as an extra row in the answer table and was given to the narrator, which described it as a number of data points.
 Consequences: If a question asks for both a row count and another result, the filter's count is hidden unless another step computes it. Benchmark scoring does not read the report.
+
+## D-055: Readable evidence appendix in the HTML report
+Status: Accepted (owner approved the demo upgrades)
+Date: 2026-12-07   Made by: Claude Code
+Decision: The report's technical-evidence section renders each record as escaped tables (tool, evidence id, input rows, fields and result rows) instead of a printed Python dictionary, and highlights the record a source link targets. No contract change.
+Reason: The evidence is the point of the demo and was hard to read on screen.
+Consequences: Report appearance only; claim checking and scoring are unaffected.

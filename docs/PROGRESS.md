@@ -108,3 +108,4 @@ Format: `YYYY-MM-DD | tool | module | what was done | tests run and result | com
 2026-11-20 | Claude Code | Eval/Report | post-freeze fixes (1703cf7); R1 replanning on 10/20, R2 replanning off 18/20, 3-model comparison, recovery 12/12, ceiling 20/20; paper, deck, charts, docs updated (D-052) | uv run pytest -q: 328 passed | pending
 2026-12-04 | Claude Code | Narration | grounding check accepts correct rounding (D-053) | uv run pytest -q: 329 passed; ruff clean | pending
 2026-12-05 | Claude Code | Report/Demo | filter row count hidden beside other results (D-054), demo re-recorded, README demo section updated, deck slides 4-6 edited locally | uv run pytest -q: 331 passed; ruff clean | pending
+2026-12-07 | Claude Code | Report/Demo | readable evidence appendix (D-055); candidate 46 s demo recorded outside the repo, not yet replacing docs/demo_video.mp4 | uv run pytest -q: 332 passed; ruff clean | pending

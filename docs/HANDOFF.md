@@ -1,12 +1,13 @@
 # HANDOFF.md: current task and continuation
 
-Updated: 2026-12-05 by Claude Code
+Updated: 2026-12-07 by Claude Code
 
 ## Current task
 Review preparation. D-053 (narration rounding) and D-054 (filter row count, new demo video) are on `shivam` with a pull request to `main`.
 
 ## State
-- `uv run pytest -q`: 331 passed; `uv run ruff check .` clean (2026-12-05). `CONTRACT_VERSION` 0.2.0.
+- `uv run pytest -q`: 332 passed; `uv run ruff check .` clean (2026-12-07). `CONTRACT_VERSION` 0.2.0.
+- D-055 is committed locally, not pushed. A candidate demo is in `~/ubuntu-sandbox/demo-v3/demo_v3.mp4`; the owner decides whether it replaces `docs/demo_video.mp4`.
 - Planner model for runs and the demo: `qwen3:4b-instruct` (`config.yaml` and the freeze manifest still say `qwen3:4b`).
 - Results (one run per question): replanning on 10/20 (84 calls, 29 min); replanning off 18/20 (42 calls, 12 min); recovery suite 12/12.
 - Local only, not tracked: `docs/report/`, `docs/Technical-Review-Deck.pptx`, `docs/P_S.md`. The deck has the owner's hand edits; edit it in place rather than rebuilding.
