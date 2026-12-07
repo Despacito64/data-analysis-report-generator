@@ -19,6 +19,22 @@ from da_agent.reports.presenters import (
 from da_agent.validation.claims import validate_findings
 
 
+def _without_step_row_counts(
+    claims: list[NumericClaim],
+    evidence_records: dict[str, EvidenceRecord],
+    *,
+    has_presented: bool,
+) -> list[NumericClaim]:
+    """A filter's row count is a result only when no other tool produced one."""
+
+    def from_filter(claim: NumericClaim) -> bool:
+        record = evidence_records.get(claim.evidence_id or "")
+        return record is not None and record.tool == "filter"
+
+    others = [claim for claim in claims if not from_filter(claim)]
+    return others if others or has_presented else claims
+
+
 def build_report(
     *,
     run_id: str,
@@ -35,6 +51,7 @@ def build_report(
 ) -> Report:
     """Build a report and re-check claims immediately before the object is returned."""
     presented, highlights, used_evidence = present_findings_from_evidence(evidence_records)
+    claims = _without_step_row_counts(claims, evidence_records, has_presented=bool(presented))
     dropped_claims = list(status.dropped_claims)
 
     if presented:

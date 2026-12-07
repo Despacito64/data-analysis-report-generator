@@ -105,3 +105,35 @@ def test_html_in_a_cell_value_is_escaped() -> None:
     assert "<script>alert(1)</script>" not in html
     assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html
     assert "<img src=x" not in html
+
+
+def test_evidence_appendix_is_a_readable_escaped_table() -> None:
+    evidence = EvidenceRecord(
+        evidence_id="ev_group",
+        task_id="t1",
+        tool="group_aggregate",
+        args_hash="abc12345",
+        dataset_hash="dataset-hash",
+        input_row_count=2848,
+        result_summary={
+            "metric_column": "Profit",
+            "sample_groups": [{"group_keys": {"Category": "<b>Tech</b>"}, "value": 47462.0351}],
+        },
+        result_schema_version="0.1.0",
+    )
+    report = build_report(
+        run_id="report-4",
+        dataset_hash="dataset-hash",
+        question="Profit by category?",
+        claims=[],
+        evidence_records={"ev_group": evidence},
+        status=RunStatus(status=ExecutionStatus.COMPLETE, reason_text="ok"),
+    )
+    html = render_report_html(report)
+
+    assert 'id="evidence-ev_group"' in html
+    assert "<th>value</th>" in html
+    assert "47,462.04" in html
+    assert "Category: &lt;b&gt;Tech&lt;/b&gt;" in html
+    assert "2,848 input rows" in html
+    assert "{&#x27;" not in html
