@@ -109,3 +109,4 @@ Format: `YYYY-MM-DD | tool | module | what was done | tests run and result | com
 2026-12-04 | Claude Code | Narration | grounding check accepts correct rounding (D-053) | uv run pytest -q: 329 passed; ruff clean | pending
 2026-12-05 | Claude Code | Report/Demo | filter row count hidden beside other results (D-054), demo re-recorded, README demo section updated, deck slides 4-6 edited locally | uv run pytest -q: 331 passed; ruff clean | pending
 2026-12-07 | Claude Code | Report/Demo | readable evidence appendix (D-055); candidate 46 s demo recorded outside the repo, not yet replacing docs/demo_video.mp4 | uv run pytest -q: 332 passed; ruff clean | pending
+2026-12-07 | Claude Code | Demo | docs/demo_video.mp4 replaced by the 46 s captioned recording; README, slide 6 and speaker script updated | video frames checked | pending

@@ -7,7 +7,7 @@ Review preparation. D-053 (narration rounding) and D-054 (filter row count, new 
 
 ## State
 - `uv run pytest -q`: 332 passed; `uv run ruff check .` clean (2026-12-07). `CONTRACT_VERSION` 0.2.0.
-- D-055 is committed locally, not pushed. A candidate demo is in `~/ubuntu-sandbox/demo-v3/demo_v3.mp4`; the owner decides whether it replaces `docs/demo_video.mp4`.
+- D-055 and the new 46 s demo video are pushed to `shivam` (pull request #9).
 - Planner model for runs and the demo: `qwen3:4b-instruct` (`config.yaml` and the freeze manifest still say `qwen3:4b`).
 - Results (one run per question): replanning on 10/20 (84 calls, 29 min); replanning off 18/20 (42 calls, 12 min); recovery suite 12/12.
 - Local only, not tracked: `docs/report/`, `docs/Technical-Review-Deck.pptx`, `docs/P_S.md`. The deck has the owner's hand edits; edit it in place rather than rebuilding.

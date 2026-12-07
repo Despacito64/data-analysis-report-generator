@@ -142,9 +142,9 @@ To ensure absolute separation of concerns, the repository enforces unidirectiona
 
 ## 🎬 Demo Video
 
-A recorded walkthrough (about one minute) of the app answering two questions on the Sample Superstore data with `qwen3:4b-instruct` and result-driven replanning switched off. Waiting time for the local model is sped up 8x. Click the image to open the video: [`docs/demo_video.mp4`](docs/demo_video.mp4).
+A 46-second captioned walkthrough: the app answers a two-step question on the Sample Superstore data and links each figure to its evidence. Recorded with `qwen3:4b-instruct` and result-driven replanning switched off. It opens on the answer from an earlier run of the same question, and the model's waiting time is cut and labelled. Click the image to open the video: [`docs/demo_video.mp4`](docs/demo_video.mp4).
 
-<a href="docs/demo_video.mp4"><img src="docs/assets/demo_poster.png" alt="Demo video: total sales by region and East-region profit by category" width="90%"></a>
+<a href="docs/demo_video.mp4"><img src="docs/assets/demo_poster.png" alt="Demo video: East-region profit by category, with its evidence" width="90%"></a>
 
 ---
 
